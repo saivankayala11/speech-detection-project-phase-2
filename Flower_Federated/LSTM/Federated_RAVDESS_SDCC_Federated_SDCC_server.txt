@@ -1,0 +1,4 @@
+Feature 1: Federated_RAVDESS_SDCC.json 
+Feature 2: Federated_SDCC.json 
+Round: 0 , Loss: 1.9990050792694092 , Accuracy: 0.13274335861206055 
+Round: 1 , Loss: 1.9335743188858032 , Accuracy: 0.1946902722120285 

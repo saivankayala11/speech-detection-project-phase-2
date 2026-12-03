@@ -1,0 +1,49 @@
+# Model weights and exported model artifacts
+*.h5
+*.hdf5
+*.keras
+*.pb
+*.pt
+*.pth
+*.onnx
+*.ckpt
+*.tflite
+*.safetensors
+*.data-*
+*.index
+*.meta
+saved_model/
+weights_*/
+
+# Datasets and generated media
+Dataset/
+train/
+test/
+Captured_images/
+recording/
+Ads/
+archive/
+Videos/
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+icml_face_data.csv
+train.csv
+test.csv
+example_submission.csv
+
+# Generated feature files
+speech_features.json
+audio_features.json
+Speech_strand/Features/
+Flower_Federated/MIX_Features/
+
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+**/.ipynb_checkpoints/
+.venv/
+venv/
