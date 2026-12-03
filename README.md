@@ -1,5 +1,27 @@
 # Speech Detection Project - Phase 2
 
+## Project summary
+
+This project explores **emotion recognition from speech**. Its main research question is whether audio-derived features can be used to classify an utterance into an emotion category, and how recurrent neural networks and federated learning perform on that task. The repository is a collection of research notebooks and experimental scripts, not yet a packaged, end-user application.
+
+### Goal
+
+The intended end goal is a reproducible speech-emotion recognition workflow that can learn from labeled speech, evaluate its predictions, and investigate training across multiple clients with Flower. In a federated setup, clients train locally and share model updates with a server rather than sending raw audio to it. This repository is a prototype of that approach: the current client scripts load feature files from local, hard-coded paths and create local train/test splits, so they do not yet demonstrate independent real-world client datasets or a complete privacy-preserving deployment.
+
+### Inputs
+
+- **Speech data:** Emotion-labeled audio recordings from datasets explored in the notebooks and local dataset folders. The speech experiments convert recordings into time-series audio features, including MFCCs, chroma, mel-spectrogram, RMS, zero-crossing, and spectral descriptors.
+- **Federated training data:** The Flower server and clients currently expect two JSON feature files. Each file contains an `mfcc` array and corresponding integer `labels`; the scripts combine the selected feature arrays and use the labels for supervised learning. The two files must contain compatible samples, sequence shapes, and label ordering.
+- **Related facial-expression experiment:** A separate CNN notebook uses FER-style CSV data containing image pixels and expression labels. This is an adjacent experiment, not an input to the speech model.
+
+### Outputs
+
+- **Per-utterance classification:** The speech model produces a seven-class softmax output. For an inference workflow, this represents a score/probability for each emotion class; the predicted class is the highest-scoring category. The meaning of each numeric label depends on the dataset's label mapping.
+- **Training and evaluation results:** The Flower experiments report loss and accuracy during training/evaluation and write per-round server/client logs under `Flower_Federated/MIX_Features/RAVDESS_LSTM/` when run. These metrics help compare feature combinations and training rounds.
+- **Facial-expression results:** The separate image experiment trains a seven-class CNN and reports its own classification metrics; those results should not be confused with speech-emotion predictions.
+
+The current federated server does not save a final trained model by default; its model-weight saving code is commented out. A reliable prediction command, model export, and deployment interface remain future work.
+
 ## Repository contents
 
 This repository keeps the project code, notebooks, and supporting files needed to work on the speech-detection project. Large datasets, generated feature exports, trained model files, and local runtime artifacts are excluded from Git to keep clones and pushes manageable.
